@@ -48,8 +48,8 @@ const moveData = {
             { name: "STAB", pm: "P", type: "Damage", power: 40, trigger: 1, scale: "ATK", target: "Single Enemy", tag: null, cd: 0, effect: null }
         ],
         "T1": [
-            { name: "SLASH", pm: "P", type: "Damage", power: 60, trigger: 1, scale: "ATK", target: "Single Enemy", tag: null, cd: 0, effect: null },
-            { name: "WINGS", pm: "P", type: "Damage", power: 30, trigger: 2, scale: "ATK", target: "Single Enemy", tag: null, cd: 0, effect: null },
+            { name: "SLASH", pm: "P", type: "Damage", power: 60, trigger: 1, scale: "ATK", target: "Single Enemy", tag: null, cd: 1, effect: null },
+            { name: "WINGS", pm: "P", type: "Damage", power: 30, trigger: 2, scale: "ATK", target: "Single Enemy", tag: null, cd: 1, effect: null },
             { name: "TAIL SLAM", pm: "P", type: "Damage", power: 70, trigger: 1, scale: "ATK", target: "Single Enemy", tag: null, cd: 1, effect: null },
             { name: "JUMP KICK", pm: "P", type: "Damage", power: 50, trigger: 1, scale: "ATK", target: "Single Enemy", tag: null, cd: 2, effect: "100% Chance to EVADE 3." }
         ],
@@ -58,7 +58,7 @@ const moveData = {
             { name: "BARRAGE", pm: "P", type: "Damage", power: 20, trigger: 3, scale: "ATK", target: "Front Enemies", tag: null, cd: 1, effect: null },
             { name: "TALONS", pm: "P", type: "Damage", power: 30, trigger: 3, scale: "ATK", target: "Single Enemy", tag: "[Talons]", cd: 1, effect: null },
             { name: "NEEDLE LANCE", pm: "P", type: "Damage", power: 20, trigger: 4, scale: "ATK", target: "Random Enemy", tag: "[Lance]", cd: 1, effect: null },
-            { name: "LICK", pm: "P", type: "Damage", power: 65, trigger: 1, scale: "ATK", target: "Single Enemy", tag: null, cd: 1, effect: "50% Chance to remove all BUFFS. 50% Chance to remove all enemy tokens." }
+            { name: "LICK", pm: "P", type: "Damage", power: 65, trigger: 1, scale: "ATK", target: "Single Enemy", tag: "[Lick]", cd: 1, effect: "50% Chance to remove all BUFFS. 50% Chance to remove all enemy tokens." }
         ],
         "T3": [
             { name: "CLOBBER", pm: "P", type: "Damage", power: 100, trigger: 1, scale: "ATK", target: "Random Enemy", tag: null, cd: 3, effect: "25% Chance to STUN 1." },
@@ -80,7 +80,7 @@ const moveData = {
         "T2": [
             { name: "ENFLAME", pm: "M", type: "Shield", power: 20, trigger: 2, scale: "MAG", target: "Self", tag: null, cd: 2, effect: "25% Chance to MAG UP 2. 25% Chance to HASTE 2." },
             { name: "WISPS", pm: "M", type: "Heal", power: 40, trigger: 1, scale: "MAG", target: "All Allies", tag: null, cd: 2, effect: "100% Chance to remove 1 DEBUFF." },
-            { name: "FIERY HORNS", pm: "P", type: "Damage", power: 60, trigger: 2, scale: "ATK", target: "Random Enemy", tag: null, cd: 2, effect: "25% Chance to BURN 2." },
+            { name: "FIERY HORNS", pm: "P", type: "Damage", power: 50, trigger: 2, scale: "ATK", target: "Random Enemy", tag: null, cd: 2, effect: "25% Chance to BURN 2." },
             { name: "FIRE FLOWER", pm: "M", type: "Damage", power: 70, trigger: 1, scale: "MAG", target: "Single Enemy", tag: null, cd: 2, effect: "50% Chance to BURN 2. 50% Chance to POISON 2." },
             { name: "INFERNO PUNCH", pm: "P", type: "Damage", power: 70, trigger: 1, scale: "ATK", target: "Single Enemy", tag: "[Punch]", cd: 2, effect: "100% Chance to BURN 10." },
             { name: "FIRE TOWER", pm: "M", type: "Damage", power: 80, trigger: 1, scale: "MAG", target: "Single Enemy", tag: null, cd: 2, effect: "50% Chance to BURN 2. 50% Chance to RES BREAK 2." }
@@ -100,19 +100,19 @@ const moveData = {
         ],
         "T1": [
             { name: "WHIRL", pm: "M", type: "Damage", power: 20, trigger: 3, scale: "MAG", target: "Random Enemy", tag: null, cd: 2, effect: "100% Chance to remove 1 BUFF." },
-            { name: "AQUALUNG", pm: "P", type: "Damage", power: 50, trigger: 1, scale: "ATK", target: "All Enemies", tag: null, cd: 2, effect: null },
+            { name: "AQUALUNG", pm: "P", type: "Damage", power: 35, trigger: 1, scale: "ATK", target: "All Enemies", tag: null, cd: 2, effect: null },
             { name: "SKY CANNON", pm: "P", type: "Damage", power: 30, trigger: 2, scale: "ATK", target: "Random Enemy", tag: "[Cannon]", cd: 2, effect: "100% Chance to SHUFFLE." },
             { name: "LIGHT RAIN", pm: "M", type: "Heal", power: 20, trigger: 4, scale: "MAG", target: "Random Ally", tag: null, cd: 2, effect: "50% Chance to REGEN 2." }
         ],
         "T2": [
             { name: "DELUGE", pm: "M", type: "Damage", power: 70, trigger: 1, scale: "MAG", target: "Single Enemy", tag: null, cd: 2, effect: "CONSUME SHELL: Target ALL ENEMIES." },
-            { name: "TIDAL WAVE", pm: "M", type: "Damage", power: 80, trigger: 1, scale: "MAG", target: "Front Enemies", tag: null, cd: 2, effect: "100% Chance to SHUFFLE." },
+            { name: "TIDAL WAVE", pm: "M", type: "Damage", power: 65, trigger: 1, scale: "MAG", target: "Front Enemies", tag: null, cd: 2, effect: "100% Chance to SHUFFLE." },
             { name: "AQUA LANCE", pm: "P", type: "Damage", power: 40, trigger: 2, scale: "ATK", target: "Single Enemy", tag: "[Lance]", cd: 2, effect: "50% Chance to DEF BREAK 2." },
             { name: "FROST PUNCH", pm: "P", type: "Damage", power: 80, trigger: 1, scale: "ATK", target: "Single Enemy", tag: "[Punch]", cd: 2, effect: "100% Chance to RES BREAK 2." },
             { name: "GLACIAL ORBS", pm: "M", type: "Shield", power: 30, trigger: 1, scale: "MAG", target: "All Allies", tag: null, cd: 3, effect: "50% Chance to REGEN 3. 50% Chance to RES UP 3." }
         ],
         "T3": [
-            { name: "MAELSTROM", pm: "M", type: "Damage", power: 90, trigger: 1, scale: "MAG", target: "All Enemies", tag: null, cd: 3, effect: "50% Chance to spawn 1 SHELL." },
+            { name: "MAELSTROM", pm: "M", type: "Damage", power: 60, trigger: 1, scale: "MAG", target: "All Enemies", tag: null, cd: 3, effect: "50% Chance to spawn 1 SHELL." },
             { name: "STEAM SHOOT", pm: "P", type: "Damage", power: 100, trigger: 1, scale: "ATK", target: "Single Enemy", tag: null, cd: 3, effect: "CONSUME SUNLIGHT: Increase power by 50." },
             { name: "JUSTICE PUNCH", pm: "P", type: "Damage", power: 120, trigger: 1, scale: "ATK", target: "Single Enemy", tag: "[Punch]", cd: 3, effect: null },
             { name: "BLIZZARD LANCE", pm: "P", type: "Damage", power: 60, trigger: 2, scale: "ATK", target: "Single Enemy", tag: "[Lance]", cd: 3, effect: "100% Chance to remove ALL BUFFS." },
@@ -123,19 +123,19 @@ const moveData = {
         "T0": [
             { name: "ROOT", pm: "P", type: "Damage", power: 40, trigger: 1, scale: "ATK", target: "Single Enemy", tag: null, cd: 1, effect: null },
             { name: "PETAL", pm: "M", type: "Damage", power: 20, trigger: 2, scale: "MAG", target: "Single Enemy", tag: null, cd: 1, effect: "50% Chance to spawn 1 LEAF." },
-            { name: "BRAMBLE", pm: "P", type: "Damage", power: 30, trigger: 2, scale: "ATK", target: "Random Enemy", tag: null, cd: 1, effect: null },
+            { name: "BRAMBLE", pm: "P", type: "Damage", power: 25, trigger: 2, scale: "ATK", target: "Random Enemy", tag: null, cd: 1, effect: null },
             { name: "POISON PUNCH", pm: "P", type: "Damage", power: 30, trigger: 1, scale: "ATK", target: "Single Enemy", tag: "[Punch]", cd: 1, effect: "100% Chance to POISON 2." }
         ],
         "T1": [
-            { name: "SPORES", pm: "M", type: "Damage", power: 10, trigger: 2, scale: "HP", target: "All Enemies", tag: "[Spores]", cd: 2, effect: "25% Chance to DEF BREAK 2. 25% Chance to RES BREAK 2. 50% Chance to POISON 2." },
+            { name: "SPORES", pm: "M", type: "Damage", power: 10, trigger: 2, scale: "MAG", target: "All Enemies", tag: "[Spores]", cd: 2, effect: "25% Chance to DEF BREAK 2. 25% Chance to RES BREAK 2. 50% Chance to POISON 2." },
             { name: "VINE SLASH", pm: "P", type: "Damage", power: 60, trigger: 1, scale: "ATK", target: "Single Enemy", tag: null, cd: 2, effect: null },
             { name: "BLOSSOM", pm: "M", type: "Heal", power: 10, trigger: 1, scale: "MAG", target: "All Allies", tag: null, cd: 2, effect: "50% Chance to remove 1 DEBUFF." },
-            { name: "THWACK", pm: "P", type: "Damage", power: 70, trigger: 1, scale: "ATK", target: "Random Enemy", tag: null, cd: 1, effect: null }
+            { name: "THWACK", pm: "P", type: "Damage", power: 70, trigger: 1, scale: "ATK", target: "Random Enemy", tag: null, cd: 2, effect: null }
         ],
         "T2": [
             { name: "ENDLESS VINES", pm: "P", type: "Damage", power: 40, trigger: 2, scale: "ATK", target: "Random Enemy", tag: null, cd: 2, effect: "CONSUME LEAF: Increase trigger count by 2." },
             { name: "WOODLAND STEP", pm: "M", type: "Shield", power: 50, trigger: 1, scale: "RES", target: "Single Ally", tag: null, cd: 2, effect: "100% Chance to SWAP." },
-            { name: "LEAF STORM", pm: "M", type: "Damage", power: 50, trigger: 1, scale: "MAG", target: "All Enemies", tag: null, cd: 2, effect: "25% Chance to spawn 1 LEAF." },
+            { name: "LEAF STORM", pm: "M", type: "Damage", power: 35, trigger: 1, scale: "MAG", target: "All Enemies", tag: null, cd: 2, effect: "25% Chance to spawn 1 LEAF." },
             { name: "WILD WIND", pm: "M", type: "Damage", power: 80, trigger: 1, scale: "MAG", target: "Single Enemy", tag: null, cd: 2, effect: "50% Chance to SHUFFLE." }
         ],
         "T3": [
@@ -153,22 +153,22 @@ const moveData = {
             { name: "STAR", pm: "P", type: "Damage", power: 35, trigger: 1, scale: "ATK", target: "Single Enemy", tag: null, cd: 1, effect: "50% Chance to STUN 1." }
         ],
         "T1": [
-            { name: "GLITTER", pm: "M", type: "Damage", power: 30, trigger: 3, scale: "SPD", target: "Random Enemy", tag: null, cd: 2, effect: "50% Chance to remove 1 BUFF." },
+            { name: "GLITTER", pm: "M", type: "Damage", power: 25, trigger: 3, scale: "SPD", target: "Random Enemy", tag: null, cd: 2, effect: "50% Chance to remove 1 BUFF." },
             { name: "DAYDREAM", pm: "M", type: "Heal", power: 50, trigger: 1, scale: "MAG", target: "Single Ally", tag: null, cd: 2, effect: "100% Chance to HASTE 2." },
-            { name: "STARBOLT", pm: "M", type: "Damage", power: 40, trigger: 2, scale: "MAG", target: "Random Enemy", tag: null, cd: 2, effect: null },
+            { name: "STARBOLT", pm: "M", type: "Damage", power: 35, trigger: 2, scale: "MAG", target: "Random Enemy", tag: null, cd: 2, effect: null },
             { name: "DAZZLE", pm: "P", type: "Damage", power: 60, trigger: 1, scale: "ATK", target: "Single Enemy", tag: null, cd: 1, effect: null },
             { name: "SHOCK PUNCH", pm: "P", type: "Damage", power: 50, trigger: 1, scale: "ATK", target: "Single Enemy", tag: "[Punch]", cd: 1, effect: "25% Chance to STUN 1." },
             { name: "POCO SONG", pm: "M", type: "Shield", power: 30, trigger: 1, scale: "MAG", target: "All Allies", tag: "[Song]", cd: 2, effect: "100% Chance to ATK UP 3. 100% Chance to MAG UP 3." }
         ],
         "T2": [
-            { name: "THUNDERCLAP", pm: "M", type: "Damage", power: 40, trigger: 1, scale: "MAG", target: "All Enemies", tag: null, cd: 2, effect: "50% Chance to remove 1 BUFF." },
+            { name: "THUNDERCLAP", pm: "M", type: "Damage", power: 35, trigger: 1, scale: "MAG", target: "All Enemies", tag: null, cd: 2, effect: "50% Chance to remove 1 BUFF." },
             { name: "ZAP TACKLE", pm: "P", type: "Damage", power: 70, trigger: 1, scale: "ATK", target: "Single Enemy", tag: null, cd: 2, effect: "25% Chance to STUN 1." },
             { name: "LIGHT SHIELD", pm: "P", type: "Shield", power: 70, trigger: 1, scale: "MAG", target: "Single Ally", tag: null, cd: 2, effect: "50% Chance to RES UP 2." }
         ],
         "T3": [
             { name: "RADIANCE", pm: "M", type: "Shield", power: 40, trigger: 1, scale: "MAG", target: "All Allies", tag: null, cd: 3, effect: "100% Chance to reduce cooldowns by 1." },
             { name: "STARLIGHT", pm: "M", type: "Damage", power: 120, trigger: 1, scale: "MAG", target: "Single Enemy", tag: null, cd: 3, effect: null },
-            { name: "LIGHT CANNON", pm: "P", type: "Damage", power: 70, trigger: 2, scale: "ATK", target: "Random Enemy", tag: "[Cannon]", cd: 3, effect: "100% Chance to remove all BUFFS." }
+            { name: "LIGHT CANNON", pm: "P", type: "Damage", power: 65, trigger: 2, scale: "ATK", target: "Random Enemy", tag: "[Cannon]", cd: 3, effect: "100% Chance to remove all BUFFS." }
         ]
     },
     "Nightwatch": {
@@ -178,20 +178,20 @@ const moveData = {
             { name: "SHADOW", pm: "M", type: "Shield", power: 20, trigger: 1, scale: "SPD", target: "Self", tag: null, cd: 1, effect: "100% Chance to HASTE 2. 100% Chance to ATK UP 2." }
         ],
         "T1": [
-            { name: "GHOST BREATH", pm: "M", type: "Damage", power: 30, trigger: 1, scale: "MAG", target: "All Enemies", tag: "[GhostBreath]", cd: 2, effect: null },
+            { name: "GHOST BREATH", pm: "M", type: "Damage", power: 25, trigger: 1, scale: "MAG", target: "All Enemies", tag: "[GhostBreath]", cd: 2, effect: null },
             { name: "POISON BITE", pm: "P", type: "Damage", power: 50, trigger: 1, scale: "ATK", target: "Single Enemy", tag: "[Bite]", cd: 2, effect: "100% Chance to POISON 2." },
             { name: "REND", pm: "P", type: "Damage", power: 30, trigger: 2, scale: "ATK", target: "Single Enemy", tag: null, cd: 2, effect: null },
             { name: "POISON CLOUD", pm: "P", type: "Damage", power: 10, trigger: 4, scale: "ATK", target: "Random Enemy", tag: null, cd: 2, effect: "100% Chance to POISON 3." }
         ],
         "T2": [
-            { name: "NIGHTMARE", pm: "P", type: "Damage", power: 40, trigger: 2, scale: "ATK", target: "Front Enemies", tag: null, cd: 2, effect: "50% Chance to spawn 1 DARKNESS." },
+            { name: "NIGHTMARE", pm: "P", type: "Damage", power: 30, trigger: 2, scale: "ATK", target: "Front Enemies", tag: null, cd: 2, effect: "50% Chance to spawn 1 DARKNESS." },
             { name: "SHADOW AXE", pm: "P", type: "Damage", power: 80, trigger: 1, scale: "ATK", target: "Single Enemy", tag: null, cd: 2, effect: null },
-            { name: "DARK MATTER", pm: "M", type: "Damage", power: 30, trigger: 2, scale: "MAG", target: "All Enemies", tag: null, cd: 0, effect: "25% Chance to POISON 2. 25% Chance to BLIND 2." }
+            { name: "DARK MATTER", pm: "M", type: "Damage", power: 20, trigger: 2, scale: "MAG", target: "All Enemies", tag: null, cd: 2, effect: "25% Chance to POISON 2. 25% Chance to BLIND 2." }
         ],
         "T3": [
-            { name: "OBLIVION", pm: "M", type: "Damage", power: 100, trigger: 1, scale: "MAG", target: "All Enemies", tag: null, cd: 3, effect: "CONSUME DARKNESS: Increase power by 50." },
+            { name: "OBLIVION", pm: "M", type: "Damage", power: 65, trigger: 1, scale: "MAG", target: "All Enemies", tag: null, cd: 3, effect: "CONSUME DARKNESS: Increase power by 35." },
             { name: "DOOMSDAY", pm: "M", type: "Damage", power: 30, trigger: 3, scale: "MAG", target: "All Enemies", tag: null, cd: 5, effect: "100% Chance to remove 1 BUFF." },
-            { name: "DARK CHOMP", pm: "P", type: "Damage", power: 80, trigger: 2, scale: "ATK", target: "Random Enemy", tag: null, cd: 2, effect: "50% Chance to spawn 1 DARKNESS." }
+            { name: "DARK CHOMP", pm: "P", type: "Damage", power: 70, trigger: 2, scale: "ATK", target: "Random Enemy", tag: null, cd: 2, effect: "50% Chance to spawn 1 DARKNESS." }
         ]
     },
     "Brawler": {
@@ -200,22 +200,22 @@ const moveData = {
             { name: "PUMMEL", pm: "P", type: "Damage", power: 20, trigger: 2, scale: "ATK", target: "Single Enemy", tag: null, cd: 1, effect: "25% Chance to DEF BREAK 2." }
         ],
         "T1": [
-            { name: "QUAKE", pm: "P", type: "Damage", power: 20, trigger: 2, scale: "ATK", target: "All Enemies", tag: null, cd: 2, effect: null },
+            { name: "QUAKE", pm: "P", type: "Damage", power: 15, trigger: 2, scale: "ATK", target: "All Enemies", tag: null, cd: 2, effect: null },
             { name: "BERSERK", pm: "P", type: "Shield", power: 50, trigger: 1, scale: "ATK", target: "Self", tag: null, cd: 2, effect: "100% Chance to ATK UP 3. 100% Chance to HASTE 3." },
-            { name: "BIG BRAWL", pm: "P", type: "Damage", power: 40, trigger: 2, scale: "ATK", target: "Front Enemies", tag: null, cd: 2, effect: null },
-            { name: "TANTRUM", pm: "P", type: "Damage", power: 40, trigger: 2, scale: "ATK", target: "Random Enemy", tag: null, cd: 2, effect: null }
+            { name: "BIG BRAWL", pm: "P", type: "Damage", power: 25, trigger: 2, scale: "ATK", target: "Front Enemies", tag: null, cd: 2, effect: null },
+            { name: "TANTRUM", pm: "P", type: "Damage", power: 35, trigger: 2, scale: "ATK", target: "Random Enemy", tag: null, cd: 2, effect: null }
         ],
         "T2": [
             { name: "BOULDER BREAK", pm: "P", type: "Damage", power: 80, trigger: 1, scale: "ATK", target: "Single Enemy", tag: null, cd: 2, effect: "100% Chance to DEF BREAK 2." },
             { name: "SOUL PUNCH", pm: "M", type: "Damage", power: 70, trigger: 1, scale: "MAG", target: "Single Enemy", tag: "[Punch]", cd: 2, effect: "100% Chance to remove 1 BUFF." },
             { name: "JUGGERNAUT", pm: "P", type: "Shield", power: 50, trigger: 1, scale: "ATK", target: "Self", tag: null, cd: 2, effect: "100% Chance to INVINCIBLE 3." },
-            { name: "ROCK SPELL", pm: "M", type: "Damage", power: 60, trigger: 1, scale: "MAG", target: "All Enemies", tag: null, cd: 2, effect: "50% Chance to DEF BREAK 2. 50% Chance to RES BREAK 2." }
+            { name: "ROCK SPELL", pm: "M", type: "Damage", power: 45, trigger: 1, scale: "MAG", target: "All Enemies", tag: null, cd: 2, effect: "50% Chance to DEF BREAK 2. 50% Chance to RES BREAK 2." }
         ],
         "T3": [
             { name: "SNEAKY STRIKES", pm: "P", type: "Damage", power: 30, trigger: 2, scale: "ATK", target: "Single Enemy", tag: null, cd: 3, effect: "CONSUME DARKNESS: Increase trigger count by 3." },
             { name: "RECKLESS PUNCH", pm: "P", type: "Damage", power: 130, trigger: 1, scale: "ATK", target: "Random Enemy", tag: "[Punch]", cd: 3, effect: "100% Chance to DEF BREAK 2." },
             { name: "TERRA CRUSH", pm: "P", type: "Damage", power: 120, trigger: 1, scale: "ATK", target: "Single Enemy", tag: null, cd: 3, effect: null },
-            { name: "SEISMIC PULSE", pm: "M", type: "Damage", power: 60, trigger: 2, scale: "MAG", target: "All Enemies", tag: null, cd: 3, effect: null }
+            { name: "SEISMIC PULSE", pm: "M", type: "Damage", power: 35, trigger: 2, scale: "MAG", target: "All Enemies", tag: null, cd: 3, effect: null }
         ]
     },
     "Dragoon": {
@@ -224,8 +224,8 @@ const moveData = {
             { name: "BITE", pm: "P", type: "Damage", power: 40, trigger: 1, scale: "ATK", target: "Single Enemy", tag: "[Bite]", cd: 1, effect: "50% Chance to DEF BREAK 2." }
         ],
         "T1": [
-            { name: "CRUSH", pm: "P", type: "Damage", power: 50, trigger: 1, scale: "ATK", target: "Front Enemies", tag: null, cd: 2, effect: "50% Chance to DEF BREAK 2." },
-            { name: "BREATH", pm: "M", type: "Damage", power: 50, trigger: 1, scale: "MAG", target: "All Enemies", tag: null, cd: 2, effect: null },
+            { name: "CRUSH", pm: "P", type: "Damage", power: 45, trigger: 1, scale: "ATK", target: "Front Enemies", tag: null, cd: 2, effect: "50% Chance to DEF BREAK 2." },
+            { name: "BREATH", pm: "M", type: "Damage", power: 35, trigger: 1, scale: "MAG", target: "All Enemies", tag: null, cd: 2, effect: null },
             { name: "CHOMP", pm: "P", type: "Damage", power: 60, trigger: 1, scale: "ATK", target: "Single Enemy", tag: null, cd: 2, effect: null },
             { name: "SCATHE", pm: "M", type: "Damage", power: 50, trigger: 1, scale: "MAG", target: "Single Enemy", tag: null, cd: 2, effect: "100% Chance to remove 2 enemy tokens." }
         ],
@@ -234,7 +234,7 @@ const moveData = {
             { name: "SKYDIVE", pm: "P", type: "Damage", power: 80, trigger: 1, scale: "ATK", target: "Single Enemy", tag: null, cd: 2, effect: null },
             { name: "WYRMFLARE", pm: "M", type: "Damage", power: 80, trigger: 1, scale: "MAG", target: "Single Enemy", tag: null, cd: 2, effect: null },
             { name: "DRACO BITE", pm: "P", type: "Damage", power: 70, trigger: 1, scale: "ATK", target: "Single Enemy", tag: "[Bite]", cd: 2, effect: "100% Chance to remove all BUFFS." },
-            { name: "SPIKY TAIL", pm: "P", type: "Damage", power: 60, trigger: 2, scale: "ATK", target: "Random Enemy", tag: null, cd: 2, effect: "100% Chance to DEF BREAK 2." }
+            { name: "SPIKY TAIL", pm: "P", type: "Damage", power: 50, trigger: 2, scale: "ATK", target: "Random Enemy", tag: null, cd: 2, effect: "100% Chance to DEF BREAK 2." }
         ],
         "T3": [
             { name: "DRAGON BEAM", pm: "M", type: "Damage", power: 120, trigger: 1, scale: "MAG", target: "Single Enemy", tag: "[Beam]", cd: 3, effect: null },
@@ -244,12 +244,12 @@ const moveData = {
     "Mystic": {
         "T0": [
             { name: "KISS", pm: "M", type: "Damage", power: 40, trigger: 1, scale: "MAG", target: "Single Enemy", tag: null, cd: 1, effect: null },
-            { name: "HEAL DANCE", pm: "M", type: "Heal", power: 30, trigger: 1, scale: "MAG", target: "Single Ally", tag: null, cd: 1, effect: "100% Chance to SWAP." },
+            { name: "HEAL DANCE", pm: "M", type: "Heal", power: 45, trigger: 1, scale: "MAG", target: "Single Ally", tag: null, cd: 1, effect: "100% Chance to SWAP." },
             { name: "PSIONIC", pm: "M", type: "Damage", power: 30, trigger: 1, scale: "MAG", target: "Single Enemy", tag: null, cd: 1, effect: "100% Chance to SHUFFLE." },
             { name: "MAGIC SONG", pm: "M", type: "Heal", power: 20, trigger: 1, scale: "MAG", target: "All Allies", tag: "[Song]", cd: 1, effect: "100% Chance to remove 1 DEBUFF." }
         ],
         "T1": [
-            { name: "ENERGY WIPE", pm: "M", type: "Damage", power: 30, trigger: 1, scale: "MAG", target: "Single Enemy", tag: null, cd: 2, effect: "100% Chance to remove all enemy tokens." },
+            { name: "ENERGY WIPE", pm: "M", type: "Damage", power: 40, trigger: 1, scale: "MAG", target: "Single Enemy", tag: null, cd: 2, effect: "100% Chance to remove all enemy tokens." },
             { name: "MAGIC BLAST", pm: "M", type: "Damage", power: 60, trigger: 1, scale: "MAG", target: "Single Enemy", tag: null, cd: 2, effect: null },
             { name: "FAERIE FIRE", pm: "M", type: "Damage", power: 25, trigger: 3, scale: "MAG", target: "Random Enemy", tag: null, cd: 2, effect: "25% Chance to BURN 2." }
         ],
@@ -259,13 +259,13 @@ const moveData = {
             { name: "TIME TRAVEL", pm: "M", type: "Heal", power: 30, trigger: 1, scale: "MAG", target: "Single Ally", tag: null, cd: 3, effect: "Increase target's TURN METER by 50." },
             { name: "TIME BREAK", pm: "M", type: "Damage", power: 60, trigger: 1, scale: "MAG", target: "Single Enemy", tag: null, cd: 2, effect: "Reduce target's TURN METER by 50." },
             { name: "AETHER HEAL", pm: "M", type: "Heal", power: 40, trigger: 1, scale: "MAG", target: "All Allies", tag: null, cd: 3, effect: "50% Chance to remove 1 DEBUFF." },
-            { name: "ARCANA", pm: "M", type: "Damage", power: 60, trigger: 1, scale: "MAG", target: "All Enemies", tag: null, cd: 2, effect: "50% Chance to apply RES BREAK 2." }
+            { name: "ARCANA", pm: "M", type: "Damage", power: 45, trigger: 1, scale: "MAG", target: "All Enemies", tag: null, cd: 2, effect: "50% Chance to apply RES BREAK 2." }
         ],
         "T3": [
             { name: "LUSTER BEAM", pm: "M", type: "Damage", power: 120, trigger: 1, scale: "MAG", target: "Single Enemy", tag: "[Beam]", cd: 3, effect: null },
             { name: "GRAND AURA", pm: "M", type: "Shield", power: 60, trigger: 1, scale: "MAG", target: "All Allies", tag: null, cd: 3, effect: "100% Chance to gain 1 random BUFF." },
-            { name: "LIGHT SONG", pm: "M", type: "Heal", power: 20, trigger: 1, scale: "MAG", target: "All Allies", tag: null, cd: 4, effect: "Reduce target's cooldowns by 1." },
-            { name: "DARK SONG", pm: "M", type: "Damage", power: 20, trigger: 1, scale: "MAG", target: "All Enemies", tag: null, cd: 4, effect: "Increase target's cooldowns by 1." }
+            { name: "LIGHT SONG", pm: "M", type: "Heal", power: 20, trigger: 1, scale: "MAG", target: "All Allies", tag: "[Song]", cd: 3, effect: "Reduce target's cooldowns by 1." },
+            { name: "DARK SONG", pm: "M", type: "Damage", power: 20, trigger: 1, scale: "MAG", target: "All Enemies", tag: "[Song]", cd: 3, effect: "Increase target's cooldowns by 1." }
         ]
     },
     "Ironclad": {
@@ -275,10 +275,10 @@ const moveData = {
             { name: "SHARDS", pm: "P", type: "Damage", power: 15, trigger: 3, scale: "ATK", target: "Random Enemy", tag: null, cd: 1, effect: null }
         ],
         "T1": [
-            { name: "HAMMER", pm: "P", type: "Damage", power: 50, trigger: 2, scale: "ATK", target: "Random Enemy", tag: "[Hammer]", cd: 2, effect: null },
+            { name: "HAMMER", pm: "P", type: "Damage", power: 35, trigger: 2, scale: "ATK", target: "Random Enemy", tag: "[Hammer]", cd: 2, effect: null },
             { name: "FORTIFY", pm: "P", type: "Shield", power: 40, trigger: 1, scale: "DEF", target: "Front Allies", tag: null, cd: 2, effect: "50% Chance to DEF UP 2." },
             { name: "RAZOR", pm: "P", type: "Damage", power: 50, trigger: 1, scale: "ATK", target: "Single Enemy", tag: null, cd: 1, effect: "100% Chance to remove 1 BUFF." },
-            { name: "QUADRA LANCE", pm: "P", type: "Damage", power: 15, trigger: 4, scale: "ATK", target: "Single Enemy", tag: null, cd: 2, effect: "25% Chance to DEF BREAK 2. 25% Chance to remove 1 BUFF." }
+            { name: "QUADRA LANCE", pm: "P", type: "Damage", power: 15, trigger: 4, scale: "ATK", target: "Single Enemy", tag: "[Lance]", cd: 2, effect: "25% Chance to DEF BREAK 2. 25% Chance to remove 1 BUFF." }
         ],
         "T2": [
             { name: "BULWARK", pm: "P", type: "Shield", power: 50, trigger: 1, scale: "DEF", target: "Front Allies", tag: null, cd: 2, effect: "50% Chance to RES UP 2." },
