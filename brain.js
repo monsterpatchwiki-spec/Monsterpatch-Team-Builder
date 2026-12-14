@@ -62,14 +62,14 @@ const moveData = {
         ],
         "T3": [
             { name: "CLOBBER", pm: "P", type: "Damage", power: 100, trigger: 1, scale: "ATK", target: "Random Enemy", tag: null, cd: 3, effect: "25% Chance to STUN 1." },
-            { name: "EXPLODE", pm: "P", type: "Damage", power: 100, trigger: 1, scale: "ATK", target: "All Enemies", tag: null, cd: 3, effect: "User faints." }
+            { name: "EXPLODE", pm: "P", type: "Damage", power: 150, trigger: 1, scale: "ATK", target: "All Enemies", tag: null, cd: 3, effect: "User faints." }
         ]
     },
     "Fireborn": {
         "T0": [
             { name: "METEOR", pm: "M", type: "Damage", power: 15, trigger: 3, scale: "MAG", target: "Random Enemy", tag: null, cd: 1, effect: "25% Chance to BURN 2." },
             { name: "FIREBALL", pm: "M", type: "Damage", power: 30, trigger: 1, scale: "MAG", target: "Single Enemy", tag: null, cd: 1, effect: "100% Chance to spawn 1 SUNLIGHT." },
-            { name: "SCORCH", pm: "P", type: "Damage", power: 40, trigger: 1, scale: "ATK", target: "Front Enemies", tag: null, cd: 1, effect: "50% Chance to BURN 2." }
+            { name: "SCORCH", pm: "P", type: "Damage", power: 40, trigger: 1, scale: "ATK", target: "Front Enemies", tag: null, cd: 1, effect: "50% Chance to BURN 2. 100% Chance to remove all BUFFS." }
         ],
         "T1": [
             { name: "HEAT SHIELD", pm: "M", type: "Shield", power: 20, trigger: 1, scale: "MAG", target: "All Allies", tag: null, cd: 2, effect: "100% Chance to RES UP 2." },
@@ -86,9 +86,9 @@ const moveData = {
             { name: "FIRE TOWER", pm: "M", type: "Damage", power: 80, trigger: 1, scale: "MAG", target: "Single Enemy", tag: null, cd: 2, effect: "50% Chance to BURN 2. 50% Chance to RES BREAK 2." }
         ],
         "T3": [
-            { name: "VOLCANO", pm: "P", type: "Damage", power: 120, trigger: 1, scale: "ATK", target: "Single Enemy", tag: null, cd: 3, effect: null },
+            { name: "VOLCANO", pm: "P", type: "Damage", power: 100, trigger: 1, scale: "ATK", target: "Single Enemy", tag: null, cd: 3, effect: null },
             { name: "FIERY REIGN", pm: "M", type: "Damage", power: 30, trigger: 4, scale: "MAG", target: "Random Enemy", tag: null, cd: 3, effect: "75% Chance to BURN 3." },
-            { name: "FIRE BEAM", pm: "M", type: "Damage", power: 110, trigger: 1, scale: "MAG", target: "Single Enemy", tag: "[Beam]", cd: 3, effect: "CONSUME SUNLIGHT: Increase power by 50." }
+            { name: "FIRE BEAM", pm: "M", type: "Damage", power: 100, trigger: 1, scale: "MAG", target: "Single Enemy", tag: "[Beam]", cd: 3, effect: "CONSUME SUNLIGHT: Increase power by 50." }
         ]
     },
     "Atlantian": {
@@ -100,7 +100,7 @@ const moveData = {
         ],
         "T1": [
             { name: "WHIRL", pm: "M", type: "Damage", power: 20, trigger: 3, scale: "MAG", target: "Random Enemy", tag: null, cd: 2, effect: "100% Chance to remove 1 BUFF." },
-            { name: "AQUALUNG", pm: "P", type: "Damage", power: 35, trigger: 1, scale: "ATK", target: "All Enemies", tag: null, cd: 2, effect: null },
+            { name: "AQUALUNG", pm: "P", type: "Damage", power: 35, trigger: 1, scale: "ATK", target: "All Enemies", tag: null, cd: 2, effect: "100% Chance to remove all BUFFS." },
             { name: "SKY CANNON", pm: "P", type: "Damage", power: 30, trigger: 2, scale: "ATK", target: "Random Enemy", tag: "[Cannon]", cd: 2, effect: "100% Chance to SHUFFLE." },
             { name: "LIGHT RAIN", pm: "M", type: "Heal", power: 20, trigger: 4, scale: "MAG", target: "Random Ally", tag: null, cd: 2, effect: "50% Chance to REGEN 2." }
         ],
@@ -113,10 +113,10 @@ const moveData = {
         ],
         "T3": [
             { name: "MAELSTROM", pm: "M", type: "Damage", power: 60, trigger: 1, scale: "MAG", target: "All Enemies", tag: null, cd: 3, effect: "50% Chance to spawn 1 SHELL." },
-            { name: "STEAM SHOOT", pm: "P", type: "Damage", power: 100, trigger: 1, scale: "ATK", target: "Single Enemy", tag: null, cd: 3, effect: "CONSUME SUNLIGHT: Increase power by 50." },
-            { name: "JUSTICE PUNCH", pm: "P", type: "Damage", power: 120, trigger: 1, scale: "ATK", target: "Single Enemy", tag: "[Punch]", cd: 3, effect: null },
+            { name: "STEAM SHOOT", pm: "P", type: "Damage", power: 90, trigger: 1, scale: "ATK", target: "Single Enemy", tag: null, cd: 3, effect: "CONSUME SUNLIGHT: Increase power by 50." },
+            { name: "JUSTICE PUNCH", pm: "P", type: "Damage", power: 100, trigger: 1, scale: "ATK", target: "Single Enemy", tag: "[Punch]", cd: 3, effect: null },
             { name: "BLIZZARD LANCE", pm: "P", type: "Damage", power: 60, trigger: 2, scale: "ATK", target: "Single Enemy", tag: "[Lance]", cd: 3, effect: "100% Chance to remove ALL BUFFS." },
-            { name: "BLIZZARD BEAM", pm: "M", type: "Damage", power: 120, trigger: 1, scale: "MAG", target: "Single Enemy", tag: "[Beam]", cd: 3, effect: null }
+            { name: "BLIZZARD BEAM", pm: "M", type: "Damage", power: 110, trigger: 1, scale: "MAG", target: "Single Enemy", tag: "[Beam]", cd: 3, effect: null }
         ]
     },
     "Overgrowth": {
@@ -135,12 +135,12 @@ const moveData = {
         "T2": [
             { name: "ENDLESS VINES", pm: "P", type: "Damage", power: 40, trigger: 2, scale: "ATK", target: "Random Enemy", tag: null, cd: 2, effect: "CONSUME LEAF: Increase trigger count by 2." },
             { name: "WOODLAND STEP", pm: "M", type: "Shield", power: 50, trigger: 1, scale: "RES", target: "Single Ally", tag: null, cd: 2, effect: "100% Chance to SWAP." },
-            { name: "LEAF STORM", pm: "M", type: "Damage", power: 35, trigger: 1, scale: "MAG", target: "All Enemies", tag: null, cd: 2, effect: "25% Chance to spawn 1 LEAF." },
+            { name: "LEAF STORM", pm: "M", type: "Damage", power: 35, trigger: 1, scale: "MAG", target: "All Enemies", tag: null, cd: 2, effect: "25% Chance to spawn 1 LEAF. 100% Chance to remove all BUFFS." },
             { name: "WILD WIND", pm: "M", type: "Damage", power: 80, trigger: 1, scale: "MAG", target: "Single Enemy", tag: null, cd: 2, effect: "50% Chance to SHUFFLE." }
         ],
         "T3": [
-            { name: "LEAF BEAM", pm: "M", type: "Damage", power: 110, trigger: 1, scale: "MAG", target: "Single Enemy", tag: "[Beam]", cd: 3, effect: "CONSUME LEAF: Increase power by 50." },
-            { name: "CACTUS BASH", pm: "P", type: "Damage", power: 100, trigger: 1, scale: "DEF", target: "Single Enemy", tag: null, cd: 3, effect: "100% Chance to remove all BUFFS." },
+            { name: "LEAF BEAM", pm: "M", type: "Damage", power: 100, trigger: 1, scale: "MAG", target: "Single Enemy", tag: "[Beam]", cd: 3, effect: "CONSUME LEAF: Increase power by 50." },
+            { name: "CACTUS BASH", pm: "P", type: "Damage", power: 90, trigger: 1, scale: "DEF", target: "Single Enemy", tag: null, cd: 3, effect: "100% Chance to remove all BUFFS." },
             { name: "HEALING WIND", pm: "M", type: "Heal", power: 30, trigger: 1, scale: "MAG", target: "All Allies", tag: null, cd: 3, effect: "100% Chance to REGEN 3." },
             { name: "WILDGROWTH", pm: "M", type: "Shield", power: 30, trigger: 1, scale: "MAG", target: "All Allies", tag: null, cd: 3, effect: "50% Chance to spawn 2 LEAF." }
         ]
@@ -161,13 +161,13 @@ const moveData = {
             { name: "POCO SONG", pm: "M", type: "Shield", power: 30, trigger: 1, scale: "MAG", target: "All Allies", tag: "[Song]", cd: 2, effect: "100% Chance to ATK UP 3. 100% Chance to MAG UP 3." }
         ],
         "T2": [
-            { name: "THUNDERCLAP", pm: "M", type: "Damage", power: 35, trigger: 1, scale: "MAG", target: "All Enemies", tag: null, cd: 2, effect: "50% Chance to remove 1 BUFF." },
+            { name: "THUNDERCLAP", pm: "M", type: "Damage", power: 35, trigger: 1, scale: "MAG", target: "All Enemies", tag: null, cd: 2, effect: "100% Chance to remove all BUFFS." },
             { name: "ZAP TACKLE", pm: "P", type: "Damage", power: 70, trigger: 1, scale: "ATK", target: "Single Enemy", tag: null, cd: 2, effect: "25% Chance to STUN 1." },
-            { name: "LIGHT SHIELD", pm: "P", type: "Shield", power: 70, trigger: 1, scale: "MAG", target: "Single Ally", tag: null, cd: 2, effect: "50% Chance to RES UP 2." }
+            { name: "LIGHT SHIELD", pm: "M", type: "Shield", power: 70, trigger: 1, scale: "MAG", target: "Single Ally", tag: null, cd: 2, effect: "50% Chance to RES UP 2." }
         ],
         "T3": [
             { name: "RADIANCE", pm: "M", type: "Shield", power: 40, trigger: 1, scale: "MAG", target: "All Allies", tag: null, cd: 3, effect: "100% Chance to reduce cooldowns by 1." },
-            { name: "STARLIGHT", pm: "M", type: "Damage", power: 120, trigger: 1, scale: "MAG", target: "Single Enemy", tag: null, cd: 3, effect: null },
+            { name: "STARLIGHT", pm: "M", type: "Damage", power: 100, trigger: 1, scale: "MAG", target: "Single Enemy", tag: null, cd: 3, effect: null },
             { name: "LIGHT CANNON", pm: "P", type: "Damage", power: 65, trigger: 2, scale: "ATK", target: "Random Enemy", tag: "[Cannon]", cd: 3, effect: "100% Chance to remove all BUFFS." }
         ]
     },
@@ -184,13 +184,13 @@ const moveData = {
             { name: "POISON CLOUD", pm: "P", type: "Damage", power: 10, trigger: 4, scale: "ATK", target: "Random Enemy", tag: null, cd: 2, effect: "100% Chance to POISON 3." }
         ],
         "T2": [
-            { name: "NIGHTMARE", pm: "P", type: "Damage", power: 30, trigger: 2, scale: "ATK", target: "Front Enemies", tag: null, cd: 2, effect: "50% Chance to spawn 1 DARKNESS." },
+            { name: "NIGHTMARE", pm: "P", type: "Damage", power: 30, trigger: 2, scale: "ATK", target: "Front Enemies", tag: null, cd: 2, effect: "50% Chance to spawn 1 DARKNESS. 100% Chance to remove all BUFFS." },
             { name: "SHADOW AXE", pm: "P", type: "Damage", power: 80, trigger: 1, scale: "ATK", target: "Single Enemy", tag: null, cd: 2, effect: null },
             { name: "DARK MATTER", pm: "M", type: "Damage", power: 20, trigger: 2, scale: "MAG", target: "All Enemies", tag: null, cd: 2, effect: "25% Chance to POISON 2. 25% Chance to BLIND 2." }
         ],
         "T3": [
             { name: "OBLIVION", pm: "M", type: "Damage", power: 65, trigger: 1, scale: "MAG", target: "All Enemies", tag: null, cd: 3, effect: "CONSUME DARKNESS: Increase power by 35." },
-            { name: "DOOMSDAY", pm: "M", type: "Damage", power: 30, trigger: 3, scale: "MAG", target: "All Enemies", tag: null, cd: 5, effect: "100% Chance to remove 1 BUFF." },
+            { name: "DOOMSDAY", pm: "M", type: "Damage", power: 45, trigger: 2, scale: "MAG", target: "All Enemies", tag: null, cd: 5, effect: "100% Chance to remove 1 BUFF." },
             { name: "DARK CHOMP", pm: "P", type: "Damage", power: 70, trigger: 2, scale: "ATK", target: "Random Enemy", tag: null, cd: 2, effect: "50% Chance to spawn 1 DARKNESS." }
         ]
     },
@@ -202,7 +202,7 @@ const moveData = {
         "T1": [
             { name: "QUAKE", pm: "P", type: "Damage", power: 15, trigger: 2, scale: "ATK", target: "All Enemies", tag: null, cd: 2, effect: null },
             { name: "BERSERK", pm: "P", type: "Shield", power: 50, trigger: 1, scale: "ATK", target: "Self", tag: null, cd: 2, effect: "100% Chance to ATK UP 3. 100% Chance to HASTE 3." },
-            { name: "BIG BRAWL", pm: "P", type: "Damage", power: 25, trigger: 2, scale: "ATK", target: "Front Enemies", tag: null, cd: 2, effect: null },
+            { name: "BIG BRAWL", pm: "P", type: "Damage", power: 25, trigger: 2, scale: "ATK", target: "Front Enemies", tag: null, cd: 2, effect: "100% Chance to remove all BUFFS." },
             { name: "TANTRUM", pm: "P", type: "Damage", power: 35, trigger: 2, scale: "ATK", target: "Random Enemy", tag: null, cd: 2, effect: null }
         ],
         "T2": [
@@ -213,8 +213,8 @@ const moveData = {
         ],
         "T3": [
             { name: "SNEAKY STRIKES", pm: "P", type: "Damage", power: 30, trigger: 2, scale: "ATK", target: "Single Enemy", tag: null, cd: 3, effect: "CONSUME DARKNESS: Increase trigger count by 3." },
-            { name: "RECKLESS PUNCH", pm: "P", type: "Damage", power: 130, trigger: 1, scale: "ATK", target: "Random Enemy", tag: "[Punch]", cd: 3, effect: "100% Chance to DEF BREAK 2." },
-            { name: "TERRA CRUSH", pm: "P", type: "Damage", power: 120, trigger: 1, scale: "ATK", target: "Single Enemy", tag: null, cd: 3, effect: null },
+            { name: "RECKLESS PUNCH", pm: "P", type: "Damage", power: 110, trigger: 1, scale: "ATK", target: "Random Enemy", tag: "[Punch]", cd: 3, effect: "100% Chance to DEF BREAK 2." },
+            { name: "TERRA CRUSH", pm: "P", type: "Damage", power: 100, trigger: 1, scale: "ATK", target: "Single Enemy", tag: null, cd: 3, effect: null },
             { name: "SEISMIC PULSE", pm: "M", type: "Damage", power: 35, trigger: 2, scale: "MAG", target: "All Enemies", tag: null, cd: 3, effect: null }
         ]
     },
@@ -234,10 +234,10 @@ const moveData = {
             { name: "SKYDIVE", pm: "P", type: "Damage", power: 80, trigger: 1, scale: "ATK", target: "Single Enemy", tag: null, cd: 2, effect: null },
             { name: "WYRMFLARE", pm: "M", type: "Damage", power: 80, trigger: 1, scale: "MAG", target: "Single Enemy", tag: null, cd: 2, effect: null },
             { name: "DRACO BITE", pm: "P", type: "Damage", power: 70, trigger: 1, scale: "ATK", target: "Single Enemy", tag: "[Bite]", cd: 2, effect: "100% Chance to remove all BUFFS." },
-            { name: "SPIKY TAIL", pm: "P", type: "Damage", power: 50, trigger: 2, scale: "ATK", target: "Random Enemy", tag: null, cd: 2, effect: "100% Chance to DEF BREAK 2." }
+            { name: "SPIKY TAIL", pm: "P", type: "Damage", power: 50, trigger: 2, scale: "ATK", target: "Random Enemy", tag: null, cd: 2, effect: "100% Chance to DEF BREAK 2. 100% Chance to remove all BUFFS." }
         ],
         "T3": [
-            { name: "DRAGON BEAM", pm: "M", type: "Damage", power: 120, trigger: 1, scale: "MAG", target: "Single Enemy", tag: "[Beam]", cd: 3, effect: null },
+            { name: "DRAGON BEAM", pm: "M", type: "Damage", power: 110, trigger: 1, scale: "MAG", target: "Single Enemy", tag: "[Beam]", cd: 3, effect: null },
             { name: "CRUSHING JAWS", pm: "P", type: "Damage", power: 40, trigger: 3, scale: "ATK", target: "Single Enemy", tag: null, cd: 3, effect: "100% Chance to remove 1 enemy token." }
         ]
     },
@@ -262,10 +262,10 @@ const moveData = {
             { name: "ARCANA", pm: "M", type: "Damage", power: 45, trigger: 1, scale: "MAG", target: "All Enemies", tag: null, cd: 2, effect: "50% Chance to apply RES BREAK 2." }
         ],
         "T3": [
-            { name: "LUSTER BEAM", pm: "M", type: "Damage", power: 120, trigger: 1, scale: "MAG", target: "Single Enemy", tag: "[Beam]", cd: 3, effect: null },
-            { name: "GRAND AURA", pm: "M", type: "Shield", power: 60, trigger: 1, scale: "MAG", target: "All Allies", tag: null, cd: 3, effect: "100% Chance to gain 1 random BUFF." },
+            { name: "LUSTER BEAM", pm: "M", type: "Damage", power: 110, trigger: 1, scale: "MAG", target: "Single Enemy", tag: "[Beam]", cd: 3, effect: null },
+            { name: "GRAND AURA", pm: "M", type: "Shield", power: 50, trigger: 1, scale: "MAG", target: "All Allies", tag: null, cd: 3, effect: "100% Chance to gain 1 random BUFF." },
             { name: "LIGHT SONG", pm: "M", type: "Heal", power: 20, trigger: 1, scale: "MAG", target: "All Allies", tag: "[Song]", cd: 3, effect: "Reduce target's cooldowns by 1." },
-            { name: "DARK SONG", pm: "M", type: "Damage", power: 20, trigger: 1, scale: "MAG", target: "All Enemies", tag: "[Song]", cd: 3, effect: "Increase target's cooldowns by 1." }
+            { name: "DARK SONG", pm: "M", type: "Damage", power: 20, trigger: 1, scale: "MAG", target: "All Enemies", tag: "[Song]", cd: 3, effect: "50% Chance to SILENCE 1." }
         ]
     },
     "Ironclad": {
@@ -283,11 +283,11 @@ const moveData = {
         "T2": [
             { name: "BULWARK", pm: "P", type: "Shield", power: 50, trigger: 1, scale: "DEF", target: "Front Allies", tag: null, cd: 2, effect: "50% Chance to RES UP 2." },
             { name: "SKEWER", pm: "P", type: "Damage", power: 70, trigger: 1, scale: "ATK", target: "Single Enemy", tag: null, cd: 2, effect: "100% Chance to remove 1 enemy token." },
-            { name: "METAL BALL", pm: "P", type: "Damage", power: 90, trigger: 1, scale: "DEF", target: "Single Enemy", tag: null, cd: 2, effect: null }
+            { name: "METAL BALL", pm: "P", type: "Damage", power: 85, trigger: 1, scale: "DEF", target: "Single Enemy", tag: null, cd: 2, effect: null }
         ],
         "T3": [
-            { name: "TITAN BASH", pm: "P", type: "Damage", power: 100, trigger: 1, scale: "ATK", target: "Single Enemy", tag: null, cd: 3, effect: "100% Chance to DEF BREAK 5." },
-            { name: "STEEL BLADE", pm: "P", type: "Damage", power: 120, trigger: 1, scale: "ATK", target: "Single Enemy", tag: null, cd: 3, effect: null }
+            { name: "TITAN BASH", pm: "P", type: "Damage", power: 90, trigger: 1, scale: "ATK", target: "Single Enemy", tag: null, cd: 3, effect: "100% Chance to DEF BREAK 5." },
+            { name: "STEEL BLADE", pm: "P", type: "Damage", power: 100, trigger: 1, scale: "ATK", target: "Single Enemy", tag: null, cd: 3, effect: null }
         ]
     }
 };
@@ -613,33 +613,67 @@ const passiveData = {
 
 // --- 1. DATA AND DECLARATIONS ---
 const vibes = ["BST View", "Playful (MAG+/ATK-)", "Lazy (DEF+/ATK-)", "Humble (RES+/ATK-)", "Suave (SPD+/ATK-)", "Spicy (ATK+/MAG-)", "Somber (DEF+/MAG-)", "Mellow (RES+/MAG-)", "Bouncy (SPD+/MAG-)", "Reckless (ATK+/DEF-)", "Dramatic (MAG+/DEF-)", "Sweet (RES+/DEF-)", "Daring (SPD+/DEF-)", "Wild (ATK+/RES-)", "Goofy (MAG+/RES-)", "Clumsy (DEF+/RES-)", "Anxious (SPD+/RES-)", "Fierce (ATK+/SPD-)", "Zesty (MAG+/SPD-)", "Stalwart (DEF+/SPD-)", "Shy (RES+/SPD-)"];
-// Held items (from extracted game assets). Combat items affect battle;
+// Held items, grouped by how they trigger. The groups (and their order) are the
+// sections of the Held Item dropdown. price is null where it isn't known.
 // 'other' items only matter outside battle (breeding, EXP, encounters, drops).
+const heldItemGroups = {
+    house: "House-Only Items",
+    houseMoves: "House Move Items",
+    position: "Position Items",
+    attack: "Attack Items",
+    battleStart: "Battle Start Items",
+    turnStart: "Turn Start Items",
+    onDamaged: "On Damaged Items",
+    other: "Other Items (no battle effect)"
+};
 const heldItemData = {
-    "PLUMBERRY": { category: "combat", description: "TURN START: If HP is below 50%, heal 15% MAX HP. Once per battle." },
-    "NOCONUT": { category: "combat", description: "BATTLE START: Gain SHIELD equal to 15% MAX HP." },
-    "GHOSTBERRY": { category: "combat", description: "BATTLE START: 50% chance to gain EVADE 1." },
-    "CARROT": { category: "combat", description: "BATTLE START: 50% chance to gain REGEN 3." },
-    "CABBAGE": { category: "combat", description: "BATTLE START: 50% chance to gain DEF UP 2." },
-    "PUNKIN": { category: "combat", description: "BATTLE START: 50% chance to increase MAX HP by 10%." },
-    "CORN": { category: "combat", description: "BATTLE START: 50% chance to gain HASTE 2." },
-    "EGGPLANT": { category: "combat", description: "BATTLE START: 50% chance to gain MAG UP 2." },
-    "ONION": { category: "combat", description: "BATTLE START: 50% chance to apply BLIND 2 to FRONT ENEMIES." },
-    "POTATO": { category: "combat", description: "BATTLE START: 50% chance to gain ATK UP 2." },
-    "BROCKLY": { category: "combat", description: "BATTLE START: 50% chance to gain HEXPROOF 2." },
-    "TURNOP": { category: "combat", description: "BATTLE START: 50% chance to gain INVINCIBLE 1." },
-    "CRYSTAL HORN": { category: "combat", description: "Physical moves deal 15% more damage." },
-    "DRAGON SCALE": { category: "combat", description: "Increase CRIT CHANCE by 15%." },
-    "LIGHTNING SHROOM": { category: "combat", description: "ON ATTACK: 20% chance to apply STUN 1." },
-    "TIME SHARD": { category: "combat", description: "TURN START: Reduce this MoN's move cooldowns by 1." },
-    "MAGE HAT": { category: "combat", description: "Magical moves deal 15% more damage." },
-    "BALL OF FIRE": { category: "combat", description: "ON ATTACK: 50% chance to apply BURN 2." },
-    "VIBE CHARM": { category: "other", description: "BREEDING: If a parent holds this, the egg gets that parent's VIBE." },
-    "ABILITY CHARM": { category: "other", description: "BREEDING: If a parent holds this, the egg gets that parent's first passive." },
-    "EXP STAR": { category: "other", description: "This MoN gains double EXP from battles." },
-    "SPARKLY BALLOON": { category: "other", description: "Double the chance of finding SPARKLY MoNs." },
-    "MoN MAGNET": { category: "other", description: "Wild encounters always have 4 MoNs." },
-    "ITEM FINDER": { category: "other", description: "Triple the chance of item drops from MoNs and the environment." }
+    "FLAMBERGE": { category: "house", price: null, description: "FIREBORN only. Moves that target RANDOM ENEMY apply BURN 5 and RES BREAK 5." },
+    "ICICLE": { category: "house", price: null, description: "ATLANTIAN only. Moves that target ALL ENEMIES have a 15% chance to apply STUN 1." },
+    "WHITE LOTUS": { category: "house", price: null, description: "OVERGROWTH only. DAMAGE moves SHIELD allies for 5% of their MAX HP." },
+    "PENDULUM": { category: "house", price: null, description: "WHIMSICAL only. Survive a KO at 1 HP. Once per battle." },
+    "ANIMA": { category: "house", price: null, description: "NIGHTWATCH only. Moves that target SINGLE ENEMY also hit the MoN behind the target." },
+    "HEROIC SASH": { category: "house", price: null, description: "BRAWLER only. FRONT: Can't take more than 40% of MAX HP as damage." },
+    "BOMB": { category: "house", price: null, description: "DRAGOON only. DAMAGE moves with 2+ triggers remove all BUFFS from the target." },
+    "RIBBON": { category: "house", price: null, description: "MYSTIC only. BATTLE START: Gain REGEN 99. Can't be DEBUFFED." },
+    "CLAYMORE": { category: "house", price: null, description: "IRONCLAD only. +50% CRIT CHANCE." },
+    "METAL PIECE": { category: "houseMoves", price: 500, description: "IRONCLAD moves: Gain SHIELD equal to 5% MAX HP." },
+    "ECTOPLASM": { category: "houseMoves", price: 500, description: "NIGHTWATCH and MYSTIC moves deal 15% more damage." },
+    "LIGHTNING SHROOM": { category: "houseMoves", price: 1200, description: "WHIMSICAL moves have a 10% chance to apply STUN 1." },
+    "VENOM FANG": { category: "houseMoves", price: 1200, description: "NIGHTWATCH moves have a 50% chance to apply POISON 2." },
+    "TIDE PEARL": { category: "houseMoves", price: 1200, description: "ATLANTIAN moves heal all allies for 15% of this MoN's MAG." },
+    "FEATHER": { category: "position", price: 100, description: "BACK: +15% EVASION." },
+    "TUFT OF FUR": { category: "position", price: 100, description: "FRONT: Take 5% less damage." },
+    "DRAGON SCALE": { category: "position", price: 1500, description: "FRONT: +20% CRIT CHANCE." },
+    "CRYSTAL HORN": { category: "attack", price: 1500, description: "PHYSICAL moves deal 15% more damage." },
+    "MAGE HAT": { category: "attack", price: 1500, description: "MAGICAL moves deal 15% more damage." },
+    "WAR PAINT": { category: "attack", price: 1200, description: "If HP is 50% or below, deal 30% more damage." },
+    "BALL OF FIRE": { category: "attack", price: 1200, description: "ON ATTACK: 50% chance to apply BURN 2." },
+    "CARROT": { category: "battleStart", price: 100, description: "BATTLE START: 50% chance to gain REGEN 3." },
+    "CABBAGE": { category: "battleStart", price: 150, description: "BATTLE START: 50% chance to gain DEF UP 2." },
+    "PUNKIN": { category: "battleStart", price: 200, description: "BATTLE START: 50% chance to increase MAX HP by 10%." },
+    "CORN": { category: "battleStart", price: 250, description: "BATTLE START: 50% chance to gain HASTE 2." },
+    "EGGPLANT": { category: "battleStart", price: 300, description: "BATTLE START: 50% chance to gain MAG UP 2." },
+    "ONION": { category: "battleStart", price: 380, description: "BATTLE START: 50% chance to apply BLIND 2 to FRONT ENEMIES." },
+    "POTATO": { category: "battleStart", price: 460, description: "BATTLE START: 50% chance to gain ATK UP 2." },
+    "GHOSTBERRY": { category: "battleStart", price: 600, description: "BATTLE START: 50% chance to gain EVADE 1." },
+    "BROCKLY": { category: "battleStart", price: 600, description: "BATTLE START: 50% chance to gain HEXPROOF 2." },
+    "TURNOP": { category: "battleStart", price: 1000, description: "BATTLE START: 50% chance to gain INVINCIBLE 1." },
+    "MYSTERY SKULL": { category: "battleStart", price: 1500, description: "BATTLE START: 50% chance per enemy to apply DEF BREAK 2 or RES BREAK 2." },
+    "NOCONUT": { category: "battleStart", price: 300, description: "BATTLE START: Gain SHIELD equal to 15% MAX HP." },
+    "IRON BARK": { category: "battleStart", price: 1000, description: "BATTLE START: Gain SHIELD equal to 10% MAX HP." },
+    "CHAMPION RING": { category: "battleStart", price: 5000, description: "BATTLE START: Gain INVINCIBLE 99." },
+    "PLUMBERRY": { category: "turnStart", price: 150, description: "TURN START: If HP is 50% or below, heal 15% MAX HP. Once per battle." },
+    "SMOOTH SHELL": { category: "turnStart", price: 60, description: "TURN START: 30% chance to spawn 1 SHELL." },
+    "WILD MOSS": { category: "turnStart", price: 1000, description: "TURN START: Remove all DEBUFFS from this MoN." },
+    "TIME SHARD": { category: "turnStart", price: 2000, description: "TURN START: Reduce this MoN's move cooldowns by 1." },
+    "PEBBLES": { category: "onDamaged", price: 10, description: "ON DAMAGED: Gain SHIELD equal to 5% MAX HP." },
+    "SPIKY URCHIN": { category: "onDamaged", price: 80, description: "ON DAMAGED: Apply POISON 2 to the attacker." },
+    "VIBE CHARM": { category: "other", price: 1000, description: "BREEDING: If a parent holds this, the egg gets that parent's VIBE." },
+    "ABILITY CHARM": { category: "other", price: 1500, description: "BREEDING: If a parent holds this, the egg gets that parent's first passive." },
+    "EXP STAR": { category: "other", price: 2000, description: "This MoN gains double EXP from battles." },
+    "SPARKLY BALLOON": { category: "other", price: 3000, description: "Double the chance of finding SPARKLY MoNs." },
+    "MoN MAGNET": { category: "other", price: 3000, description: "Wild encounters always have 4 MoNs." },
+    "ITEM FINDER": { category: "other", price: 3000, description: "Triple the chance of item drops from MoNs and the environment." }
 };
 const heldItemList = Object.keys(heldItemData);
 const types = ["Fireborn","Atlantian","Overgrowth","Whimsical","Nightwatch","Mystic","Dragoon","Ironclad","Brawler","Normal"];
@@ -1111,9 +1145,9 @@ function createSlot(num) {
 
     let vibeOptions = vibes.map(v => `<option>${v}</option>`).join('');
     const itemOpt = i => `<option value="${i}">${i}</option>`;
-    let itemOptions =
-        `<optgroup label="Battle Items">${heldItemList.filter(i => heldItemData[i].category === 'combat').map(itemOpt).join('')}</optgroup>` +
-        `<optgroup label="Other Items (no battle effect)">${heldItemList.filter(i => heldItemData[i].category !== 'combat').map(itemOpt).join('')}</optgroup>`;
+    let itemOptions = Object.entries(heldItemGroups).map(([category, label]) =>
+        `<optgroup label="${label}">${heldItemList.filter(i => heldItemData[i].category === category).map(itemOpt).join('')}</optgroup>`
+    ).join('');
     let tierOpts = ['S','A','B','C','D'].map(t => `<option value="${t}">${t}</option>`).join('');
     // Growth-point dropdown options are capped per stat: HP/DEF/RES max out
     // at 2, ATK/MAG/SPD max out at 3. A separate team-wide 5-point cap is
