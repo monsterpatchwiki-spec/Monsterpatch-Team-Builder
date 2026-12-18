@@ -717,7 +717,7 @@ function toggleDropdown(i, num) {
     list.style.display = (list.style.display === "block") ? "none" : "block";
 }
 
-function selectMove(i, num, moveName) {
+function selectMove(i, num, moveName, tag) {
     // 1. Sync the hidden <select> so its value is the source of truth
     // for anything that reads move selections (e.g. the offensive matchup table).
     const sel = document.getElementById(`move${i}-${num}`);
@@ -727,13 +727,93 @@ function selectMove(i, num, moveName) {
     toggleDropdown(i, num);
     
     // 3. Update the styling (handles icon visibility and background colors)
-    updateMoveStyle(i, num, moveName); 
+    updateMoveStyle(i, num, moveName, tag); 
     
     // 4. Update the description text
     updateMoveDisplay(moveName, `${i}-${num}`);
 
-    // 5. Recalculate the offensive matchup table now that a move changed
+    // 5. Grey out moves that no longer fit with the new pick
+    refreshMoveLists(num);
+
+    // 6. Recalculate the offensive matchup table now that a move changed
     updateTeamEfficiencies();
+}
+
+// Move rows of a form: the starting move is free, then one move per level-up
+// row (LV 4/16/28/40/48). Null if the list doesn't fit that shape.
+function moveRowsOf(form) {
+    const mv = (form && form.moves) || [];
+    if (mv.length !== 1 + MOVE_LEVELS.length * 4) return null;
+    return MOVE_LEVELS.map((lv, k) => mv.slice(1 + 4 * k, 5 + 4 * k));
+}
+
+// Can all these moves be equipped together? No repeats, the starting move is
+// free, and every other move needs its own level-up row (one pick per row).
+function movesFit(form, list) {
+    return assignMoveRows(form, list) !== null;
+}
+
+// Which level row each chosen move uses ({move: level}, starting move = 0),
+// or null if they can't all be learned together.
+function assignMoveRows(form, list) {
+    const chosen = list.filter(Boolean);
+    if (new Set(chosen).size !== chosen.length) return null;
+    const rows = moveRowsOf(form);
+    if (!rows) return {};
+    const rest = chosen.filter(x => x !== form.moves[0]);
+    const owner = rows.map(() => -1);
+    const place = (i, seen) => {
+        for (let r = 0; r < rows.length; r++) {
+            if (seen[r] || !rows[r].includes(rest[i])) continue;
+            seen[r] = true;
+            if (owner[r] < 0 || place(owner[r], seen)) { owner[r] = i; return true; }
+        }
+        return false;
+    };
+    if (!rest.every((_, i) => place(i, []))) return null;
+    const out = {};
+    if (chosen.includes(form.moves[0])) out[form.moves[0]] = 0;
+    owner.forEach((i, r) => { if (i >= 0) out[rest[i]] = MOVE_LEVELS[r]; });
+    return out;
+}
+
+// Rebuild the 4 move lists for a slot. A move is greyed out (and can't be
+// clicked) in a box if it couldn't be learned alongside the other 3 boxes' moves.
+function refreshMoveLists(num, form) {
+    form = form || getSlotForm(num);
+    const moves = (form && form.moves) || [];
+    const darkTypes = ["Fireborn", "Nightwatch", "Atlantian", "Dragoon", "Brawler", "Ironclad"];
+    const chosen = [1, 2, 3, 4].map(i => { const sel = document.getElementById(`move${i}-${num}`); return sel ? sel.value : ''; });
+    const moveHeaders = groupHeaders(moves, 1, 'STARTING MOVE', MOVE_LEVELS);
+    for (let i = 1; i <= 4; i++) {
+        const list = document.getElementById(`dropdown-list-${i}-${num}`);
+        if (!list) continue;
+        const others = chosen.filter((x, j) => j !== i - 1 && x);
+        let html = `<div onclick="selectMove(${i}, ${num}, '')" style="padding: 5px; cursor: pointer; background: var(--white); color: var(--black); border-bottom: 1px solid #342420;">Clear</div>`;
+        moves.forEach((m, idx) => {
+            if (moveHeaders.has(idx)) html += groupHeaderHtml(moveHeaders.get(idx));
+            const tag = idx === 0 ? 'Starting move' : (moves.length === 21 ? `Lv ${MOVE_LEVELS[Math.floor((idx - 1) / 4)]}` : '');
+            const type = findMoveType(m);
+            const color = typeColors[type] || "#eadfc1";
+            const icon = typeToIcon[type] || 'assets/house_default.png';
+            const textColor = darkTypes.includes(type) ? "#eadfc1" : "#342420";
+            const iconHtml = (type !== "Normal") ? `<img src="${icon}" style="width:16px; height:16px; pointer-events: none;">` : "";
+            const ok = m === chosen[i - 1] || movesFit(form, [...others, m]);
+            html += `<div class="move-opt${ok ? '' : ' off'}" ${ok ? `onclick="selectMove(${i}, ${num}, '${m}', '${tag}')"` : 'title="Can\'t be learned with your other moves"'}
+                      style="background-color: ${color}; color: ${textColor}; padding: 5px; cursor: ${ok ? 'pointer' : 'not-allowed'};
+                             display: flex; align-items: center; gap: 5px; border-bottom: 1px solid #342420;${ok ? '' : ' opacity: 0.35; filter: grayscale(1);'}">
+                      ${iconHtml}
+                      <span>${m}</span>
+                  </div>`;
+        });
+        list.innerHTML = html;
+    }
+    // Tag each chosen move with the row it really uses (it can shift when
+    // another box takes the row it was picked from).
+    const rowsUsed = assignMoveRows(form, chosen);
+    if (rowsUsed && moveRowsOf(form)) chosen.forEach((m, j) => {
+        if (m && rowsUsed[m] !== undefined) setGroupTag(`move-tag-${j + 1}-${num}`, rowsUsed[m] === 0 ? 'Starting move' : `Lv ${rowsUsed[m]}`);
+    });
 }
 
 function togglePassiveDropdown(i, num) {
@@ -745,18 +825,23 @@ function togglePassiveDropdown(i, num) {
     list.style.display = (list.style.display === "block") ? "none" : "block";
 }
 
-function selectPassive(i, num, passiveName) {
+function selectPassive(i, num, passiveName, tag) {
     // The hidden <select> stays the source of truth (export/import read it).
     const sel = document.getElementById(`pass${i}-${num}`);
     if (sel) sel.value = passiveName;
     togglePassiveDropdown(i, num);
-    updatePassiveLabel(i, num, passiveName);
+    updatePassiveLabel(i, num, passiveName, tag);
     updatePassiveDisplay(passiveName, `${i}-${num}`);
 }
 
-function updatePassiveLabel(i, num, passiveName) {
+function updatePassiveLabel(i, num, passiveName, tag) {
     const span = document.querySelector(`#pass-display-${i}-${num} span`);
     if (span) span.innerText = passiveName || `Passive ${i}`;
+    if (passiveName && tag === undefined) {
+        const group = passiveSlotGroups(i, getSlotForm(num)).find(g => g.items.includes(passiveName));
+        tag = group ? group.tag : '';
+    }
+    setGroupTag(`pass-tag-${i}-${num}`, passiveName ? tag : '');
 }
 
 // Starters come first in each form's passives: common, then rare. Forms with no
@@ -776,23 +861,37 @@ function getEggPassives(passives) {
     return passives.length ? starterPassives.filter(p => !passives.includes(p)) : [];
 }
 
-function buildPassiveListHtml(i, num, passives, starterCount) {
-    const bars = groupBarPositions(passives, starterCount);
-    const row = p => `<div onclick="selectPassive(${i}, ${num}, '${p}')" style="padding: 5px; cursor: pointer; background: var(--white); color: var(--black); border-bottom: 1px solid #342420;">${p}</div>`;
+// Each passive box has its own pool:
+//   box 1: starting passives + bred passives
+//   box 2: lv12 set, box 3: lv24 set, box 4: lv36 set
+// If a form's list doesn't fit that shape, every box gets every group.
+function passiveSlotGroups(i, form) {
+    const passives = (form && form.passives) || [];
+    if (!passives.length) return [];
+    const sc = getStarterCount(form);
+    const starting = { header: 'STARTING PASSIVES', tag: 'Starting passive', items: passives.slice(0, sc) };
+    const bred = { header: 'BRED PASSIVES', tag: 'Bred passive', items: getEggPassives(passives) };
+    const levels = PASSIVE_LEVELS.map((lv, k) => ({ header: `LV ${lv}`, tag: `Lv ${lv}`, items: passives.slice(sc + 4 * k, sc + 4 * k + 4) }));
+    if (passives.length !== sc + PASSIVE_LEVELS.length * 4) return [starting, { header: 'LEVEL-UP PASSIVES', tag: '', items: passives.slice(sc) }, bred];
+    return i === 1 ? [starting, bred] : [levels[i - 2]];
+}
+
+function passiveSlotItems(i, form) {
+    return passiveSlotGroups(i, form).flatMap(g => g.items);
+}
+
+function buildPassiveListHtml(i, num, form) {
+    const row = (p, tag) => `<div onclick="selectPassive(${i}, ${num}, '${p}', '${tag}')" style="padding: 5px; cursor: pointer; background: var(--white); color: var(--black); border-bottom: 1px solid #342420;">${p}</div>`;
     let html = `<div onclick="selectPassive(${i}, ${num}, '')" style="padding: 5px; cursor: pointer; background: var(--white); color: var(--black); border-bottom: 1px solid #342420;">Clear</div>`;
-    passives.forEach((p, idx) => {
-        if (bars.has(idx)) html += GROUP_BAR_HTML;
-        html += row(p);
+    passiveSlotGroups(i, form).forEach(g => {
+        if (!g.items.length) return;
+        html += groupHeaderHtml(g.header);
+        html += g.items.map(p => row(p, g.tag)).join('');
     });
-    const eggPassives = getEggPassives(passives);
-    if (eggPassives.length) {
-        html += `<div class="dropdown-egg-header" style="padding: 5px; background: #342420; color: #eadfc1; font-weight: bold; text-align: center; cursor: default; pointer-events: none;">EGG PASSIVES</div>`;
-        html += eggPassives.map(row).join('');
-    }
     return html;
 }
 
-function updateMoveStyle(i, num, moveName) {
+function updateMoveStyle(i, num, moveName, tag) {
     const wrap = document.getElementById(`move-wrap-${i}-${num}`);
     const textDiv = document.getElementById(`move-display-${i}-${num}`); 
     const icon = document.getElementById(`move-icon-${i}-${num}`);
@@ -819,6 +918,11 @@ function updateMoveStyle(i, num, moveName) {
         textSpan.style.color = "var(--black)";
         icon.style.display = "none";
     }
+
+    if (moveName && tag === undefined) {
+        tag = groupTagFor(getSlotForm(num).moves || [], 1, 'Starting move', MOVE_LEVELS, moveName);
+    }
+    setGroupTag(`move-tag-${i}-${num}`, moveName ? tag : '', textSpan.style.color);
 }
 
 function populateSlotDropdowns(num) {
@@ -848,62 +952,22 @@ function populateSlotDropdowns(num) {
     for(let i = 1; i <= 4; i++) {
         const sel = document.getElementById(`pass${i}-${num}`);
         if (!sel) continue;
-        sel.innerHTML = buildPassiveOptions(i, data.passives || []);
+        sel.innerHTML = buildPassiveOptions(i, data);
         sel.value = "";
         updatePassiveDisplay("", `${i}-${num}`);
     }
 
     // Build the custom div-based dropdown lists
-const darkTypes = ["Fireborn", "Nightwatch", "Atlantian", "Dragoon", "Brawler", "Ironclad"];
-
-for(let i = 1; i <= 4; i++) {
-    const list = document.getElementById(`dropdown-list-${i}-${num}`);
-    if (!list) continue;
-    
-    const moves = data.moves || [];
-    
-    let html = `<div onclick="selectMove(${i}, ${num}, '')" style="padding: 5px; cursor: pointer; background: var(--white); color: var(--black); border-bottom: 1px solid #342420;">Clear</div>`;
-    
-    const moveBars = groupBarPositions(moves, 1);
-
-    moves.forEach((m, idx) => {
-        if (moveBars.has(idx)) {
-            html += GROUP_BAR_HTML;
-        }
-        const type = findMoveType(m);
-        const color = typeColors[type] || "#eadfc1";
-        const icon = typeToIcon[type] || 'assets/house_default.png';
-        const textColor = darkTypes.includes(type) ? "#eadfc1" : "#342420";
-        
-        // --- NEW LOGIC: Only show icon if type is NOT Normal ---
-        const iconHtml = (type !== "Normal") 
-            ? `<img src="${icon}" style="width:16px; height:16px; pointer-events: none;">` 
-            : ""; 
-        
-        html += `<div onclick="selectMove(${i}, ${num}, '${m}')" 
-                      style="background-color: ${color}; 
-                             color: ${textColor}; 
-                             padding: 5px; 
-                             cursor: pointer; 
-                             display: flex; 
-                             align-items: center; 
-                             gap: 5px; 
-                             border-bottom: 1px solid #342420;">
-                      ${iconHtml}
-                      <span>${m}</span>
-                  </div>`;
-    });
-    list.innerHTML = html;
-}
+    refreshMoveLists(num, data);
     
     for(let i = 1; i <= 4; i++) {
     const sel = document.getElementById(`pass${i}-${num}`);
     if (!sel) continue; 
     
     const currentSelection = sel.value;
-    const availablePassives = data.passives || [];
+    const availablePassives = passiveSlotItems(i, data);
     
-    sel.innerHTML = buildPassiveOptions(i, availablePassives);
+    sel.innerHTML = buildPassiveOptions(i, data);
 
     // SYNC: If the old passive isn't in the new list, clear the selection AND the description
     if (availablePassives.includes(currentSelection)) {
@@ -915,29 +979,64 @@ for(let i = 1; i <= 4; i++) {
 
     // Build the custom scrolling passive list (same look as the move list)
     const list = document.getElementById(`pass-dropdown-list-${i}-${num}`);
-    if (list) list.innerHTML = buildPassiveListHtml(i, num, availablePassives, getStarterCount(data));
+    if (list) list.innerHTML = buildPassiveListHtml(i, num, data);
     updatePassiveLabel(i, num, sel.value);
 }
 }
 
-// Moves/passives are stored as: starting entries (1 move / 1-2 passives),
-// then sets of 4 where only 1 of each set can be taken. Returns the list
-// indexes that should have an unselectable bar drawn ABOVE them. If the
-// list doesn't fit that shape (e.g. a duplicate got deduped away), no bars
-// are drawn rather than drawing them in the wrong place.
-const GROUP_BAR_HTML = `<div class="dropdown-group-bar" style="height: 6px; background: #342420; cursor: default; pointer-events: none;"></div>`;
+// Moves/passives are stored as: starting entries (1 move / 2 passives),
+// then sets of 4 (one per level-up row) where only 1 of each set can be
+// taken. Each group gets an unselectable header ("STARTING MOVE", "LV 4"...).
+// If a list doesn't fit that shape, only the starting header is drawn
+// rather than putting level headers in the wrong place.
+const MOVE_LEVELS = [4, 16, 28, 40, 48];
+const PASSIVE_LEVELS = [12, 24, 36];
 
-function groupBarPositions(list, headCount) {
-    const bars = new Set();
-    if (list.length <= headCount || (list.length - headCount) % 4 !== 0) return bars;
-    for (let idx = headCount; idx < list.length; idx += 4) bars.add(idx);
-    return bars;
+function groupHeaderHtml(text) {
+    return `<div class="dropdown-group-header" style="padding: 3px 5px; background: #342420; color: #eadfc1; font-weight: bold; font-size: 0.75em; letter-spacing: 1px; text-align: center; cursor: default; pointer-events: none;">${text}</div>`;
+}
+
+// Returns a Map of list index -> header text to draw ABOVE that index.
+function groupHeaders(list, headCount, startLabel, levels) {
+    const headers = new Map();
+    if (!list.length) return headers;
+    headers.set(0, startLabel);
+    if (list.length === headCount + levels.length * 4) {
+        levels.forEach((lv, k) => headers.set(headCount + 4 * k, `LV ${lv}`));
+    }
+    return headers;
+}
+
+// Short tag shown next to a chosen move/passive ("Starting move", "Lv 16"...).
+// Uses the first row the name appears in.
+function groupTagFor(list, headCount, startTag, levels, name) {
+    const idx = list.indexOf(name);
+    if (idx < 0) return '';
+    if (idx < headCount) return startTag;
+    if (list.length !== headCount + levels.length * 4) return '';
+    return `Lv ${levels[Math.floor((idx - headCount) / 4)]}`;
+}
+
+// The normal/sparkly form currently picked in a slot.
+function getSlotForm(num) {
+    const monSelect = document.getElementById(`monSelect-${num}`);
+    const sparkleCheck = document.querySelector(`.slot:nth-child(${num}) .sparkle-checkbox`);
+    const mon = monSelect && monData[monSelect.value];
+    if (!mon) return { moves: [], passives: [] };
+    return (sparkleCheck && sparkleCheck.checked) ? mon.sparkly : mon.normal;
+}
+
+function setGroupTag(id, text, color) {
+    const tag = document.getElementById(id);
+    if (!tag) return;
+    tag.innerText = text || '';
+    if (color) tag.style.color = color;
 }
 
 // Options for the hidden passive <select> (the visible list is built by buildPassiveListHtml)
-function buildPassiveOptions(i, passives) {
+function buildPassiveOptions(i, form) {
     return `<option value="">Passive ${i}</option>` +
-        [...passives, ...getEggPassives(passives)].map(p => `<option value="${p}">${p}</option>`).join('');
+        [...new Set(passiveSlotItems(i, form))].map(p => `<option value="${p}">${p}</option>`).join('');
 }
 
 function getMultiplier(attackType, defTypes) {
@@ -1228,6 +1327,7 @@ function createSlot(num) {
                  onclick="toggleDropdown(${i}, ${num})" 
                  style="height: 35px; display: flex; align-items: center; justify-content: space-between; padding: 0 8px; cursor: pointer; font-weight: bold; color: var(--black);">
                  <span>Move ${i}</span>
+                 <span id="move-tag-${i}-${num}" class="slot-group-tag" style="margin-left: auto; margin-right: 6px; font-size: 0.7em; font-weight: normal; opacity: 0.75; pointer-events: none;"></span>
                  <img id="move-icon-${i}-${num}" class="move-type-icon" style="display:none; width: 20px; height: 20px; pointer-events: none;">
             </div>
 
@@ -1254,6 +1354,7 @@ function createSlot(num) {
                                  onclick="togglePassiveDropdown(${i}, ${num})"
                                  style="height: 35px; display: flex; align-items: center; justify-content: space-between; padding: 0 8px; cursor: pointer; font-weight: bold; color: var(--black);">
                                  <span>Passive ${i}</span>
+                                 <span id="pass-tag-${i}-${num}" class="slot-group-tag" style="margin-left: auto; font-size: 0.7em; font-weight: normal; opacity: 0.75; pointer-events: none;"></span>
                             </div>
                             <div id="pass-dropdown-list-${i}-${num}" class="custom-dropdown-list" style="display: none; position: absolute; top: 35px; left: 0; width: 100%; z-index: 999; border: 1px solid var(--black); background: var(--white); max-height: 200px; overflow-y: auto;">
                             </div>
@@ -1424,9 +1525,19 @@ function importSquad() {
                     const sel = document.getElementById(`move${i+1}-${num}`);
                     if (sel) { sel.value = m; updateMoveStyle(i+1, num, m); updateMoveDisplay(m, `${i+1}-${num}`); }
                 });
-                (slot.passives || []).forEach((p, i) => {
-                    const sel = document.getElementById(`pass${i+1}-${num}`);
-                    if (sel) { sel.value = p; updatePassiveLabel(i+1, num, p); updatePassiveDisplay(p, `${i+1}-${num}`); }
+                refreshMoveLists(num);
+                // Each passive box only takes its own group, so put saved passives in
+                // the box they belong to (older saves could have them in any order).
+                const form = getSlotForm(num);
+                const placed = {};
+                const saved = (slot.passives || []).filter(Boolean);
+                saved.forEach(p => {
+                    const box = [1, 2, 3, 4].find(b => !placed[b] && passiveSlotItems(b, form).includes(p));
+                    if (box) placed[box] = p;
+                });
+                Object.entries(placed).forEach(([b, p]) => {
+                    const sel = document.getElementById(`pass${b}-${num}`);
+                    if (sel) { sel.value = p; updatePassiveLabel(+b, num, p); updatePassiveDisplay(p, `${b}-${num}`); }
                 });
 
                 if (slot.stats) {
