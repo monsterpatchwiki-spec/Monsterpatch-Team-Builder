@@ -679,10 +679,42 @@ const heldItemList = Object.keys(heldItemData);
 const types = ["Fireborn","Atlantian","Overgrowth","Whimsical","Nightwatch","Mystic","Dragoon","Ironclad","Brawler","Normal"];
 const gradeMap = {'S': 1.0, 'A': 0.9, 'B': 0.85, 'C': 0.8, 'D': 0.75};
 
-// Growth point rules: total of 5 points may be spent across all six stats.
-// HP, DEF, and RES may each take at most 2 points; ATK, MAG, and SPD may each take at most 3.
-const GROWTH_CAP_TOTAL = 5;
-const GROWTH_CAP_PER_STAT = { HP: 2, ATK: 3, MAG: 3, DEF: 2, RES: 2, SPD: 3 };
+// Growth point rules: each level-up stat row gives one point to one of its
+// three stats, or is left unspent. The rows are the same for every mon.
+const GROWTH_STATS = ['HP', 'ATK', 'MAG', 'DEF', 'RES', 'SPD'];
+const GROWTH_ROWS = [
+    { level: 8, options: ['HP', 'ATK', 'MAG'] },
+    { level: 20, options: ['DEF', 'RES', 'SPD'] },
+    { level: 32, options: ['ATK', 'MAG', 'SPD'] },
+    { level: 44, options: ['DEF', 'RES', 'SPD'] },
+    { level: 52, options: ['HP', 'ATK', 'MAG'] },
+];
+const GROWTH_CAP_TOTAL = GROWTH_ROWS.length;
+// Most points a stat can ever have = how many rows offer it.
+const growthMax = s => GROWTH_ROWS.filter(r => r.options.includes(s)).length;
+
+// Can these growth counts ({HP: 1, ATK: 2...}) all be placed, one per row?
+function growthFits(counts) {
+    const wanted = GROWTH_STATS.flatMap(s => Array(counts[s] || 0).fill(s));
+    const owner = GROWTH_ROWS.map(() => -1);
+    const place = (i, seen) => {
+        for (let r = 0; r < GROWTH_ROWS.length; r++) {
+            if (seen[r] || !GROWTH_ROWS[r].options.includes(wanted[i])) continue;
+            seen[r] = true;
+            if (owner[r] < 0 || place(owner[r], seen)) { owner[r] = i; return true; }
+        }
+        return false;
+    };
+    return wanted.every((_, i) => place(i, []));
+}
+
+// Growth counts currently picked in a slot.
+function getGrowthCounts(num) {
+    return Object.fromEntries(GROWTH_STATS.map(s => {
+        const el = document.getElementById(`${s}-growth-${num}`);
+        return [s, el ? (parseInt(el.value) || 0) : 0];
+    }));
+}
 
 // --- 2. LOGIC FUNCTIONS ---
 
@@ -1104,14 +1136,21 @@ if (monName && monData[monName]) {
     });
 }
 
-// Recomputes the total growth points spent for a slot, updates the "X/5"
-// readout, and returns the total.
+// Updates a slot's "X/5" readout and growth dropdowns, and returns the total.
+// A value is greyed out when it would need another stat's point moved. A box
+// is green when the stat can take another point and red when it can't.
 function recalcGrowthTotal(num) {
-    const stats = ['HP','ATK','MAG','DEF','RES','SPD'];
-    let total = 0;
-    stats.forEach(s => {
+    const counts = getGrowthCounts(num);
+    const total = GROWTH_STATS.reduce((sum, s) => sum + counts[s], 0);
+    GROWTH_STATS.forEach(s => {
         const el = document.getElementById(`${s}-growth-${num}`);
-        if (el) total += parseInt(el.value) || 0;
+        if (!el) return;
+        const fits = v => v <= growthMax(s) && growthFits({ ...counts, [s]: v });
+        [...el.options].forEach(o => { o.disabled = +o.value !== counts[s] && !fits(+o.value); });
+        const open = fits(counts[s] + 1);
+        el.classList.toggle('open', open);
+        el.classList.toggle('full', !open);
+        el.title = open ? '' : 'No more points can go here';
     });
     const totalDisplay = document.getElementById(`growth-total-${num}`);
     if (totalDisplay) {
@@ -1121,22 +1160,13 @@ function recalcGrowthTotal(num) {
     return total;
 }
 
-// Called on every growth-point dropdown change. Enforces the 5-point team
-// cap (per-stat caps are already enforced by each dropdown's own option list).
+// Called on every growth-point dropdown change. Other stats are never touched;
+// a value that doesn't fit the rows is put back to what it was.
 function handleGrowthChange(num, stat) {
     const sel = document.getElementById(`${stat}-growth-${num}`);
-    const prev = parseInt(sel.dataset.prev || "0");
-
-    const total = recalcGrowthTotal(num);
-
-    if (total > GROWTH_CAP_TOTAL) {
-        // Silently revert this dropdown to its previous value and re-total.
-        sel.value = prev;
-        recalcGrowthTotal(num);
-    } else {
-        sel.dataset.prev = sel.value;
-    }
-
+    if (!growthFits(getGrowthCounts(num))) sel.value = sel.dataset.prev || "0";
+    sel.dataset.prev = sel.value;
+    recalcGrowthTotal(num);
     updateStats(num);
 }
 
@@ -1271,11 +1301,9 @@ function createSlot(num) {
         `<optgroup label="${label}">${heldItemList.filter(i => heldItemData[i].category === category).map(itemOpt).join('')}</optgroup>`
     ).join('');
     let tierOpts = ['S','A','B','C','D'].map(t => `<option value="${t}">${t}</option>`).join('');
-    // Growth-point dropdown options are capped per stat: HP/DEF/RES max out
-    // at 2, ATK/MAG/SPD max out at 3. A separate team-wide 5-point cap is
-    // enforced in handleGrowthChange().
-    let invOptsStandard = ['0','1','2','3'].map(i => `<option value="${i}">${i}</option>`).join('');
-    let invOptsCapped = ['0','1','2'].map(i => `<option value="${i}">${i}</option>`).join('');
+    // Each growth dropdown goes up to the number of rows that offer the stat;
+    // recalcGrowthTotal() greys out values that don't fit the other stats.
+    const growthOpts = s => Array.from({ length: growthMax(s) + 1 }, (_, i) => `<option value="${i}">${i}</option>`).join('');
     
     return `<div class="slot"><div class="segment-title tab-slot">SLOT ${num}</div>
         <div style="display: flex; gap: 11px; margin-top: 11px; margin-bottom: 17px; align-items: center;">
@@ -1379,13 +1407,11 @@ function createSlot(num) {
             </div>
             <div style="display: flex; flex-direction: column; gap: 6px;">
                 ${['HP','ATK','MAG','DEF','RES','SPD'].map(s => {
-                    const capped = (GROWTH_CAP_PER_STAT[s] === 2);
-                    const opts = capped ? invOptsCapped : invOptsStandard;
                     return `
                     <div class="stat-row">
                         <span style="width:30px; font-weight:bold; font-size:11px; color: var(--black);">${s}</span> 
                         <select id="${s}-grade-${num}" onchange="updateStats(${num})" style="width:45px; padding:2px;">${tierOpts}</select>
-                        <select id="${s}-growth-${num}" data-prev="0" onchange="handleGrowthChange(${num}, '${s}')" style="width:40px; padding:2px;">${opts}</select>
+                        <select id="${s}-growth-${num}" class="growth" data-prev="0" onchange="handleGrowthChange(${num}, '${s}')" style="width:40px; padding:2px;">${growthOpts(s)}</select>
                         <div class="stat-bar"><div class="stat-bar-fill" id="${s}-bar-${num}"></div></div>
                         <span id="${s}-result-${num}" style="font-size:11px; width:30px; text-align:right; color: var(--black);">40</span>
                     </div>`;
@@ -1541,11 +1567,18 @@ function importSquad() {
                 });
 
                 if (slot.stats) {
+                    // Older saves could hold point spreads the rows don't allow:
+                    // keep every point that fits and leave the rest unspent.
+                    const growth = Object.fromEntries(GROWTH_STATS.map(s => [s, 0]));
+                    GROWTH_STATS.forEach(s => {
+                        const want = parseInt((slot.stats[s] || {}).growth) || 0;
+                        while (growth[s] < want && growthFits({ ...growth, [s]: growth[s] + 1 })) growth[s]++;
+                    });
                     Object.entries(slot.stats).forEach(([s, v]) => {
                         document.getElementById(`${s}-grade-${num}`).value = v.grade || 'S';
                         const growthSel = document.getElementById(`${s}-growth-${num}`);
                         if (growthSel) {
-                            growthSel.value = v.growth || '0';
+                            growthSel.value = String(growth[s] || 0);
                             growthSel.dataset.prev = growthSel.value;
                         }
                     });
