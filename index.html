@@ -68,6 +68,9 @@
         
         input, select { background: var(--white); border: 1px solid var(--black); color: var(--black); padding: 8px; font-family: 'MyConsolas', monospace; font-weight: bold; font-size: 14px; box-sizing: border-box; width: 100%; }
         
+        select.growth option:disabled { color: #b5ada0; background: #e6e0d6; }
+        select.growth.open { border: 2px solid #6fae5a; background: color-mix(in srgb, #6fae5a 30%, var(--white)); }
+        select.growth.full { border: 2px solid var(--red); background: color-mix(in srgb, var(--red) 30%, var(--white)); }
         .sparkle-checkbox { appearance: none; -webkit-appearance: none; background: var(--white) !important; border: 2px solid var(--black); width: 20px !important; height: 20px !important; cursor: pointer; }
         .sparkle-checkbox:checked { background: var(--yellow) !important; }
 
